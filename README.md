@@ -1,79 +1,82 @@
-# Favorite Sites — shared front-page README
+# Favorite Sites
 
-Build a single bookmark landing page with a dark navy background, teal accents, and a responsive grid of destination cards. Each card shows an icon and a site name. Hovering over a card or focusing it with the keyboard plays a short, silent preview animation within the card. Clicking it, tapping it, or pressing Enter on it opens the destination in the same tab.
+A single-page bookmark site with a dark navy background, teal accents, and a responsive grid of 4–6 cards. Each card shows a site icon and name. Hovering over a card or focusing it with the keyboard plays a short, silent light-sweep animation. Clicking, tapping, or pressing Enter on the card opens the destination in the same tab.
 
-## Files everyone agrees on
+## Files and responsibilities
 
-| File | Owner | Responsibility |
+| File | Student | Responsibility |
 | --- | --- | --- |
-| `index.html` | HTML student | Page structure, links, labels, and icon markup |
-| `styles.css` | CSS student | Layout, card visuals, focus styles, and preview animation |
-| `script.js` | JavaScript student | Hover and focus state for each card |
+| `index.html` | HTML | Page structure, links, icons, and labels |
+| `styles.css` | CSS | Layout, card styles, focus styles, and animation |
+| `script.js` | JavaScript | Track hover and keyboard focus and toggle the preview state |
 
-Keep the three files in the same folder. The HTML loads `styles.css` as a stylesheet and `script.js` as a deferred script. Use the exact spelling and casing below. Each ID appears once. Reuse the listed classes on every card.
+Keep all three files in the same folder. Have `index.html` load `styles.css` as a stylesheet and `script.js` as a deferred script. Use the exact names below, including spelling and capitalization. Each ID appears once. Classes can be reused.
 
-## Required elements and nesting
+## Required HTML elements
 
-| Parent | HTML element | ID | Class | Purpose |
+The **Parent** column says where each element goes. A dash means no ID or class is required.
+
+| Parent | Element | ID | Class | Contents or attributes |
 | --- | --- | --- | --- | --- |
-| Document body | `header` | `site-header` | — | Page header |
-| `#site-header` | `h1` | `site-title` | — | Visible title, “Favorite Sites” |
-| Document body | `main` | `main-content` | — | Main content |
-| `#main-content` | `section` | `favorites-section` | — | Bookmark section with `aria-labelledby` set to `favorites-heading` |
-| `#favorites-section` | `h2` | `favorites-heading` | — | Visible heading, “Your shortcuts” |
-| `#favorites-section` | `ul` | `favorites-grid` | `favorites-grid` | Card grid |
+| `body` | `header` | `site-header` | — | Page header |
+| `#site-header` | `h1` | `site-title` | — | Favorite Sites |
+| `body` | `main` | `main-content` | — | Main page content |
+| `#main-content` | `section` | `favorites-section` | — | Set `aria-labelledby` to `favorites-heading` |
+| `#favorites-section` | `h2` | `favorites-heading` | — | Your shortcuts |
+| `#favorites-section` | `ul` | `favorites-grid` | `favorites-grid` | List of destination cards |
 | `#favorites-grid` | `li` | — | `favorite-item` | One list item per destination |
-| `.favorite-item` | `a` | See destination table | `favorite-card` | Entire card is one link. Use the destination URL as its `href`. |
+| `.favorite-item` | `a` | See table below | `favorite-card` | Use the destination URL as `href` |
 | `.favorite-card` | `span` | — | `favorite-preview` | Decorative animation layer. Set `aria-hidden` to `true`. |
-| `.favorite-card` | `span` | — | `favorite-icon` | Decorative icon. Set `aria-hidden` to `true`. Use a simple symbol or initials if a logo asset is unavailable. |
+| `.favorite-card` | `span` | — | `favorite-icon` | Site icon or initials. Set `aria-hidden` to `true`. |
 | `.favorite-card` | `span` | — | `favorite-name` | Visible site name and accessible link name |
 
-Inside each link, put the preview, icon, and name in that order as direct children. Keep each card to one focusable link. A dash in the table means the element has no required ID or class in that column.
+Inside each card link, place the preview, icon, and name in that order as direct children. The whole card is one focusable link.
 
-## Destinations
+## Starter destinations
 
-The mockup starts with four links. Google Maps and Spotify are suggested additions alongside DoorDash and YouTube. To expand to five or six cards, repeat the same markup and give each new link a unique ID starting with `favorite-`.
-
-| Visible name | Link ID | Link destination | Icon fallback |
+| Visible name | Link ID | Destination | Icon fallback |
 | --- | --- | --- | --- |
 | DoorDash | `favorite-doordash` | https://www.doordash.com/ | DD |
 | YouTube | `favorite-youtube` | https://www.youtube.com/ | YT |
 | Google Maps | `favorite-google-maps` | https://maps.google.com/ | GM |
 | Spotify | `favorite-spotify` | https://open.spotify.com/ | SP |
 
-## Preview and interaction contract
+To add a fifth or sixth site, repeat the same card structure and give the link a unique ID beginning with `favorite-`. JavaScript should find cards by their shared class so it also works on added cards.
 
-| Shared name or event | Required behavior |
+## Shared preview rules
+
+| Name or event | What the files must agree on |
 | --- | --- |
-| `.favorite-card` | JavaScript selects every card by this class. The card IDs identify individual links. |
-| `is-previewing` | JavaScript adds this class to the anchor itself while a mouse pointer is over the card or while the link has keyboard-visible focus. It removes the class when neither condition applies. HTML starts with this class absent. |
-| `pointerenter` and `pointerleave` | Track mouse hover per card. Touch taps proceed directly to the link. |
-| `focus` and `blur` | Update the preview state when the link gains or loses focus. Use `:focus-visible` to identify keyboard-visible focus. If either hover or keyboard-visible focus remains, keep the preview active. |
-| `.favorite-card.is-previewing .favorite-preview` | CSS uses this selector to start the preview. Use a single short light sweep that plays once per activation. The icon and label stay visible throughout. |
-| `.favorite-card:focus-visible` | CSS shows a clear focus outline even when the preview is inactive or motion is reduced. |
-| `prefers-reduced-motion` | CSS replaces the moving preview with a static highlight for visitors who prefer reduced motion. |
+| `.favorite-card` | JavaScript selects all cards with this class. |
+| `is-previewing` | JavaScript adds this class to the card link while a mouse pointer is over it or it has keyboard-visible focus. Remove the class when neither is true. Start with the class absent in HTML. |
+| `pointerenter` and `pointerleave` | Track mouse hover on each card. A touch tap goes straight to the destination. |
+| `focus` and `blur` | Update preview state when a card gains or loses focus. Use `:focus-visible` to identify keyboard-visible focus. Keep the preview active if mouse hover or keyboard-visible focus still applies. |
+| `.favorite-card.is-previewing .favorite-preview` | CSS uses this selector to play one short light sweep per activation. Keep the icon and site name visible and the card size stable. |
+| `.favorite-card:focus-visible` | CSS shows a clear keyboard focus outline. |
+| `prefers-reduced-motion` | CSS uses a static highlight in place of the moving sweep when reduced motion is enabled. |
 
-Use a CSS animation for the preview so the demo works without media assets. Keep the card size stable during preview playback. Let the grid wrap on smaller screens. Leave navigation to the browser’s native link behavior so it works even if JavaScript fails to load.
+Use native link navigation so the links work even if JavaScript fails to load. Let the grid wrap on smaller screens. The preview uses CSS and needs no video files.
 
-## Copy-and-paste prompts
+## Prompts for each student
 
-Give your AI tool this entire README and append the prompt for your role.
+Paste this entire README into your AI tool, then add the prompt for your assigned file.
 
-**HTML student**
+### HTML student
 
-> Generate only index.html. Follow the README’s element hierarchy, exact names, link destinations, and file references. Use the four starter cards and the icon fallbacks. Keep the label visible inside each link and leave the initial preview state inactive.
+> Generate only `index.html`. Follow this README exactly. Use the required elements, nesting, IDs, classes, attributes, and four starter destinations. Use the icon fallbacks if logo files are unavailable. Link `styles.css` and load `script.js` as a deferred script. Leave the initial preview state inactive.
 
-**CSS student**
+### CSS student
 
-> Generate only styles.css. Assume the HTML exactly matches this README. Use the specified dark navy and teal visual style, responsive grid, focus outline, preview selector, and reduced-motion behavior. Keep the icon and site name readable throughout the animation.
+> Generate only `styles.css`. Assume the HTML follows this README exactly. Build the dark navy and teal layout, responsive card grid, keyboard focus outline, and short preview animation. Use the selectors and state class specified here. Keep labels readable and honor reduced motion.
 
-**JavaScript student**
+### JavaScript student
 
-> Generate only script.js. Assume the HTML exactly matches this README. Bind the specified hover and focus events to all favorite cards. Toggle is-previewing on each card according to its own hover and keyboard-visible focus state. Preserve native link navigation and support additional cards with the same class.
+> Generate only `script.js`. Assume the HTML follows this README exactly. Select all cards by their shared class. Track mouse hover and keyboard-visible focus independently for each card. Add or remove `is-previewing` on the link according to the shared rules. Preserve native link navigation and support all cards without hard-coding their IDs.
 
-## Check the files together
+## Test the files together
 
-- Open `index.html` with all three files in the same folder. Confirm that all four cards show their icons and names.
-- Hover over each card and tab through the links. Confirm that previews play and each focused link has a visible outline. Move the mouse off a card that still has keyboard-visible focus and confirm its preview state stays active.
-- Click the cards and test Enter on a focused card. Confirm that each link opens the correct destination. On a touch device, confirm that one tap opens the link.
-- Narrow the window and enable reduced motion. Confirm that the cards wrap without horizontal scrolling and the preview becomes a static highlight.
+- Open `index.html` and check that all four cards show their icons and names.
+- Hover over each card, then use Tab to move through the cards. Check that previews work and keyboard focus is visible.
+- Move the mouse off a card that still has keyboard-visible focus. Its preview state should stay active until focus leaves.
+- Click a card, press Enter on a focused card, and try tapping on a touch device. Each action should open the correct destination.
+- Narrow the window and enable reduced motion. Check that the cards wrap without horizontal scrolling and the preview becomes a static highlight.
