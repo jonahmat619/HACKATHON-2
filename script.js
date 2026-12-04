@@ -22,13 +22,5 @@ favoriteCards.forEach((card) => {
     }
   });
 
-  card.addEventListener("focus", () => {
-    hasVisibleFocus = card.matches(":focus-visible");
-    updatePreview();
-  });
-
-  card.addEventListener("blur", () => {
-    hasVisibleFocus = false;
-    updatePreview();
-  });
+  // Add keyboard focus and blur listeners here.
 });
