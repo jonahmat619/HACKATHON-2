@@ -1,0 +1,151 @@
+:root {
+  color-scheme: dark;
+  --page: #0b1323;
+  --surface: #14223a;
+  --border: #324963;
+  --text: #f3f8fc;
+  --muted: #b6c7d9;
+  --accent: #70f1da;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top left, #152d47, transparent 55%), var(--page);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+#site-header,
+#main-content {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+#site-header {
+  padding-block: clamp(2.5rem, 8vw, 6rem) 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+#site-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+#main-content {
+  padding-block: 1.75rem 3rem;
+}
+
+#favorites-heading {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favorite-item {
+  min-width: 0;
+}
+
+.favorite-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  height: 100%;
+  min-height: 10.5rem;
+  padding: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #1c304a, var(--surface));
+  color: var(--text);
+  text-decoration: none;
+}
+
+.favorite-card.is-previewing {
+  border-color: var(--accent);
+}
+
+.favorite-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.favorite-icon,
+.favorite-name {
+  position: relative;
+  z-index: 1;
+}
+
+.favorite-icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.8rem;
+  background: #163c44;
+  color: var(--accent);
+  font-weight: 750;
+}
+
+.favorite-icon img {
+  display: block;
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+}
+
+.favorite-name {
+  font-size: 1.125rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+/* The shared JavaScript toggles this state on the card link. */
+.favorite-preview {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.favorite-card.is-previewing .favorite-preview {
+  background: linear-gradient(110deg, transparent 32%, #70f1da38 50%, transparent 68%);
+  background-size: 240% 100%;
+  animation: favorite-light-sweep 650ms ease-out 1 both;
+}
+
+@keyframes favorite-light-sweep {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorite-card.is-previewing .favorite-preview {
+    animation: none;
+    background: #70f1da14;
+  }
+}
